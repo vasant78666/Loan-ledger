@@ -1,0 +1,6 @@
+{
+  "name": "RupeeLedger",
+  "description": "Private, local-first loan and EMI management dashboard with reducing-balance calculations, amortization schedules, principal breakdown charts, and JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
