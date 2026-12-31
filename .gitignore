@@ -5,6 +5,4 @@ coverage/
 .DS_Store
 *.log
 .env*
-.gradle/
-app/build/
-local.properties
+!.env.example

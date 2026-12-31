@@ -179,23 +179,12 @@ export function saveThemeToStorage(theme: ThemeMode): void {
   }
 }
 
-interface AndroidBridgeInterface {
-  saveJsonBackup?: (filename: string, content: string) => void;
-  setDarkTheme?: (isDark: boolean) => void;
-}
-
-function getAndroidBridge(): AndroidBridgeInterface | undefined {
-  return (window as unknown as { AndroidBridge?: AndroidBridgeInterface }).AndroidBridge;
-}
-
 export function applyThemeClass(theme: ThemeMode): void {
-  const isDark = theme === 'dark';
-  if (isDark) {
+  if (theme === 'dark') {
     document.documentElement.classList.add('dark');
   } else {
     document.documentElement.classList.remove('dark');
   }
-  getAndroidBridge()?.setDarkTheme?.(isDark);
 }
 
 export function exportLoansAsJson(loans: Loan[]): string {
@@ -206,17 +195,9 @@ export function exportLoansAsJson(loans: Loan[]): string {
     exportedAt: new Date().toISOString(),
     loans,
   };
-  const jsonString = JSON.stringify(payload, null, 2);
-  const filename = `rupeeledger-backup-${todayISO}.json`;
-
-  const bridge = getAndroidBridge();
-  if (bridge?.saveJsonBackup) {
-    bridge.saveJsonBackup(filename, jsonString);
-    return filename;
-  }
-
-  const blob = new Blob([jsonString], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
+  const filename = `rupeeledger-backup-${todayISO}.json`;
 
   const anchor = document.createElement('a');
   anchor.href = url;
